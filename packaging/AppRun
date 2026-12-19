@@ -1,4 +1,24 @@
 #!/bin/sh
 set -eu
-# Keep the mount alive for as long as IBus has this engine registered.
-exec "$APPDIR/usr/libexec/tiny-avro" --portable "$APPDIR/tiny-avro.png"
+# No mount to release when running an extracted AppDir.
+if [ ! "$APPDIR" -ef /proc/self/fd/1023 ]; then
+    exec "$APPDIR/usr/libexec/tiny-avro" --portable "$APPDIR/tiny-avro.png"
+fi
+
+# Stage both files off the mount. Replace by rename so an upgrade cannot
+# truncate a running executable. Keep just one cached copy across launches.
+umask 077
+cache=${XDG_CACHE_HOME:-"$HOME/.cache"}/tiny-avro/appimage
+mkdir -p "$cache"
+stage=$(mktemp -d "$cache/tmp.XXXXXXXX")
+trap 'rm -f "$stage/tiny-avro" "$stage/tiny-avro.png"; rmdir "$stage"' EXIT
+cp "$APPDIR/usr/libexec/tiny-avro" "$APPDIR/tiny-avro.png" "$stage/"
+if [ ! -x "$stage/tiny-avro" ]; then
+    echo 'Cache does not allow execution. Use --appimage-extract-and-run.' >&2
+    exit 1
+fi
+mv -fT "$stage/tiny-avro.png" "$cache/tiny-avro.png"
+mv -fT "$stage/tiny-avro" "$cache/tiny-avro"
+rmdir "$stage"
+trap - EXIT
+exec "$cache/tiny-avro" --portable "$cache/tiny-avro.png"

@@ -87,7 +87,12 @@ chmod +x tiny-avro-x86_64.AppImage
 
 It registers and selects tiny-avro for the current IBus session. Leave the
 process running while typing. Relaunch it after signing in or restarting IBus.
-If FUSE is unavailable, use `./tiny-avro-x86_64.AppImage --appimage-extract-and-run`.
+The optimized source build caches the engine and icon in
+`$XDG_CACHE_HOME/tiny-avro/appimage` (normally `~/.cache/tiny-avro/appimage`).
+It releases the FUSE mount after startup and keeps only the keyboard running.
+The cache takes about 400 KiB on disk. You can delete it after quitting.
+
+If FUSE is unavailable or the cache cannot run executables, use `./tiny-avro-x86_64.AppImage --appimage-extract-and-run`.
 Use a system installation for a permanent desktop launcher and input source.
 
 ### System installation
@@ -168,17 +173,24 @@ place the matching type 2 runtime at `target/runtime-x86_64` first.
 Run `make test` for engine tests. After `make linux`, run
 `dbus-run-session -- sh tests/session.sh` with Python 3, PyGObject and IBus
 introspection installed. After `make appimage`, use `dbus-run-session -- sh tests/session.sh --appimage` to check portable registration and input. This exercises a temporary IBus daemon and input
-context without changing the desktop keyboard.
+context without changing the desktop keyboard. On a system with FUSE, run
+`dbus-run-session -- sh tests/session.sh --mounted` to exercise normal AppImage
+startup, verify the cached icon and check that the mount is released.
 
 See [credits](NOTICE.md) and [GPLv3](LICENSE).
 
 ## Testing responsiveness and resource use
 
-The keyboard stays ready for the next key. In 60-second quiet samples on
-Debian 12, the installed package used **1.03 MiB of private memory** with
-zero measured CPU time. The AppImage used **9.91 MiB** including its FUSE
-helper, which took 0.079 ms of CPU time. Choose the Debian package to
-minimize resident memory.
+The keyboard stays ready for the next key. In the same Debian 12 VM,
+the optimized AppImage built from source used **1,152 KiB** of private
+memory and the v0.1.1 Debian package used **1,304 KiB** after the same
+typing sequence. Both recorded zero CPU time and zero scheduled runs
+over a quiet minute. Both accepted the first word immediately after
+switching languages with no delay added between keys.
+
+The v0.1.1 AppImage used 9.91 MiB including its FUSE helper in an earlier
+test. Memory varies between sessions. The optimized build releases the
+helper at startup.
 
 On Windows 11, the installed app used **2.39 MiB of private commit** and
 zero measured CPU cycles during a quiet minute in English mode.

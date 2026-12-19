@@ -1,3 +1,5 @@
+#define _GNU_SOURCE
+#include <unistd.h>
 #include "core.h"
 // Keep G_DEFINE_TYPE on the GLib ABI available in Debian 12 and Ubuntu 22.04.
 #define GLIB_VERSION_MIN_REQUIRED GLIB_VERSION_2_70
@@ -166,6 +168,11 @@ static gboolean portable(IBusBus *bus, const char *icon, int *status) {
 }
 
 int main(int argc, char **argv) {
+  bool standalone = argc == 3 && !strcmp(argv[1], "--portable");
+  // AppRun has exec'd the cached engine. Release the runtime's mount and
+  // lifetime pipe before opening any IBus descriptors. The pipe number varies.
+  if (standalone)
+    closefrom(3);
   int status = 0;
   char *path = g_build_filename(g_get_user_config_dir(), "tiny-avro",
                                 "settings.ini", NULL);
@@ -180,7 +187,7 @@ int main(int argc, char **argv) {
   g_signal_connect(bus, "disconnected", G_CALLBACK(ibus_quit), NULL);
   IBusFactory *f = ibus_factory_new(ibus_bus_get_connection(bus));
   ibus_factory_add_engine(f, "tiny-avro", tiny_engine_get_type());
-  if (argc == 3 && !strcmp(argv[1], "--portable")) {
+  if (standalone) {
     if (!portable(bus, argv[2], &status))
       return 1;
   } else if (!ibus_bus_request_name(bus, "org.freedesktop.IBus.TinyAvro", 0)) {
