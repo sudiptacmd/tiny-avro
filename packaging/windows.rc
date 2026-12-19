@@ -1,0 +1,28 @@
+#include <windows.h>
+101 ICON "assets/tiny-avro.ico"
+102 ICON "assets/english.ico"
+1 RT_MANIFEST "packaging/app.manifest"
+1 VERSIONINFO
+FILEVERSION 0,1,0,0
+PRODUCTVERSION 0,1,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904b0"
+  BEGIN
+   VALUE "FileDescription", "tiny-avro Bengali keyboard"
+   VALUE "FileVersion", "0.1.0"
+   VALUE "InternalName", "tiny-avro"
+   VALUE "OriginalFilename", "tiny-avro.exe"
+   VALUE "ProductName", "tiny-avro"
+   VALUE "ProductVersion", "0.1.0"
+   VALUE "CompanyName", "Sudipta Goswami"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END

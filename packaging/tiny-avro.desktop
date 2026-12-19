@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=tiny-avro
+GenericName=Bengali Keyboard
+Comment=Switch to the tiny-avro Bengali input method
+Comment[bn]=বাংলা লেখার জন্য tiny-avro চালু করুন
+Exec=ibus engine tiny-avro
+TryExec=ibus
+Icon=tiny-avro
+Terminal=false
+Categories=Utility;Accessibility;
+Keywords=Bangla;Bengali;Avro;IBus;বাংলা;

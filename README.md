@@ -1,0 +1,160 @@
+<p align="center"><img src="assets/tiny-avro.png" width="92" alt="tiny-avro"></p>
+<h1 align="center">tiny-avro</h1>
+<p align="center">A lightweight, offline Bengali keyboard for Windows and Linux</p>
+<p align="center"><strong>ami banglay gan gai</strong> → <strong>আমি বাংলায় গান গাই</strong></p>
+
+## Download v0.1.0
+
+| Platform | Installer | Alternative |
+| --- | --- | --- |
+| Windows 10 or 11 x64 | [Windows setup][setup] | [Portable ZIP][zip] |
+| Linux x86-64 with IBus | [Debian / Ubuntu package][deb] | [Linux tarball][tar] |
+
+[All releases](https://github.com/sudiptacmd/tiny-avro/releases) · [SHA-256 checksums][sums] · [GPLv3](LICENSE)
+
+[setup]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.0/tiny-avro-setup-x64.exe
+[zip]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.0/tiny-avro-windows-x64.zip
+[deb]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.0/tiny-avro_0.1.0_amd64.deb
+[tar]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.0/tiny-avro-linux-x64.tar.gz
+[sums]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.0/SHA256SUMS
+
+## Watch it in action
+
+| Windows 11 · Notepad | Linux · GNOME Text Editor |
+| --- | --- |
+| [![Typing in Windows 11](assets/windows.gif)](recordings/tiny-avro-windows11.mp4) | [![Typing through IBus](assets/linux.gif)](recordings/tiny-avro-linux-bijoy.mp4) |
+| [Watch Windows MP4](https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-windows11.mp4) | [Watch Linux MP4](https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-linux-bijoy.mp4) |
+
+Both demos use the custom shortcut **Ctrl+Alt+J** to switch between English and Bijoy 2000.
+The shipping default is **Ctrl+Alt+B** with Unicode output. The recordings predate
+the new tray artwork. [See Probhat and the Linux panel](recordings/tiny-avro-linux.mp4).
+
+## Start typing
+
+Select tiny-avro on Linux or run tiny-avro.exe on Windows. Start with a US
+English keyboard layout. Bangla mode starts enabled.
+
+- **Ctrl+Alt+B** switches between Bangla and English.
+- On Linux, open the IBus input-source menu on the desktop panel and toggle
+  **Bangla**. The shortcut works while tiny-avro is the selected input source
+  in an IBus-aware application. Panel controls depend on desktop IBus support.
+- On Windows, left-click the notification icon to toggle. Right-click to
+  change the layout, toggle Bijoy or quit.
+- Type **ami bangla** for **আমি বাংলা**. Try **kSh** for **ক্ষ**.
+  Capitalization matters. Backspace revises the current word. Escape cancels it.
+  Space, Enter, Tab and navigation keys finish a word and retain their usual
+  action. The composition buffer holds up to 128 keystrokes at a time.
+- For fixed layouts use Shift and Right Alt (AltGr) for alternate symbols.
+  Some desktop shortcuts can intercept these keys.
+
+The menu offers Avro Phonetic, Probhat, National (Jatiya), Avro Easy,
+Munir Optima and Borno. Fixed layouts use logical Unicode order, with
+hasanta plus a vowel sign producing an independent vowel. The app does
+not implement dictionary suggestions or every Avro typing automation.
+
+Unicode is the default. **Bijoy 2000 (ANSI)** emits legacy font codes as
+text. Select a compatible font such as SutonnyMJ in the destination app.
+For example, আমি becomes Avwg. The preview stays in Unicode. Some Unicode
+characters have no legacy equivalent, including ৄ, which remains Unicode.
+
+## Linux
+
+Requires IBus and a Bengali font. For a source build install Rust with Cargo,
+a C compiler, make, pkg-config and IBus development headers. On Arch the
+headers ship with ibus. On Debian use libibus-1.0-dev.
+
+Choose one installation method. The binary packages require x86-64 and glibc 2.34 or later.
+
+- **Debian or Ubuntu** — run `sudo apt install ./tiny-avro_0.1.0_amd64.deb` in the download folder.
+- **Other distributions** — extract the tarball, open the extracted directory and run `sudo make install`.
+- **From source** — run `make linux` followed by `sudo make install`.
+
+Log out and back in, then add **Bengali →
+tiny-avro** in GNOME Keyboard settings or the Input Method tab in ibus-setup.
+On other desktops enable IBus as the session input method first.
+
+The tiny-avro launcher asks IBus to select the engine. On GNOME you can
+also select it from the input-source menu.
+
+To uninstall, deselect the engine, then run `sudo apt remove tiny-avro` for
+the Debian package or `sudo make uninstall` from the original build or tarball directory.
+
+## Windows
+
+Run the per-user installer and open **tiny-avro** from the Start menu.
+For a portable installation, extract the ZIP and run `tiny-avro.exe` beside
+`settings.ini`. Both Windows downloads are unsigned. The green অ icon indicates
+Bangla mode and the slate A indicates English. Quit from the tray before
+upgrading or uninstalling. The installer preserves your settings. A floating preview appears near the caret or mouse pointer.
+Finish words before clicking elsewhere or changing modes. Moving focus can
+discard the preview, and clicking in the same field can move the insertion point.
+Programs that ignore simulated Unicode input or run elevated may not accept text.
+
+The Windows app uses a low-level keyboard hook and SendInput. It does not
+log or transmit keystrokes. Standard password edit controls are bypassed,
+but custom fields and browser password forms may be indistinguishable from
+ordinary fields. **Switch to English before entering secrets** to avoid
+showing them in the preview. Linux honors password and private input hints.
+
+To cross-build from Linux, install an x86_64 MinGW-w64 compiler (tested
+with LLVM-MinGW), run `rustup target add x86_64-pc-windows-gnu` and
+`make windows`. Find the executable in target/.
+
+## Preferences
+
+On Windows, choose **Edit settings** from the tray menu. On Linux, create
+`~/.config/tiny-avro/settings.ini` using the example below. Restart the app or IBus to reload.
+Menu changes last for the current session.
+
+```ini
+hotkey=Ctrl+Shift+K
+layout=National (Jatiya)
+output=Bijoy
+```
+
+Use a letter or digit plus Ctrl or Alt, optionally with Shift. Use the exact
+layout names above. Output accepts Unicode or Bijoy.
+
+## Building release packages
+
+Use the Linux and MinGW prerequisites above, including MinGW windres.
+Install NSIS, Python 3, GNU tar, binutils and desktop-file-utils, then run
+`make linux setup` and `sh package.sh`. Find the packages and checksums in
+`target/`. To regenerate the icons from the SVGs, run `make icons` with
+librsvg and ImageMagick installed.
+
+## Tests
+
+Run `make test` for engine tests. After `make linux`, run
+`dbus-run-session -- sh tests/session.sh` with Python 3, PyGObject and IBus
+introspection installed. This exercises a temporary IBus daemon and input
+context without changing the desktop keyboard.
+
+See [credits](NOTICE.md) and [GPLv3](LICENSE).
+
+## Testing responsiveness and resource use
+
+In one 60-second quiet sample on each platform, the keyboard process used
+zero measured CPU time. It remained in memory to receive input immediately.
+[Read the measurements and test conditions](recordings/measurements.txt).
+The measurements cover the builds used in the demos, before the icon update.
+
+Run `dbus-run-session -- sh tests/session.sh --custom` to launch a temporary
+IBus engine with Ctrl+Alt+J and Bijoy enabled. The test checks the previous
+shortcut is unbound, verifies the legacy codes and sends characters directly
+after switching. The normal test covers the default binding.
+
+On Linux run `python3 tests/idle-linux.py PID 60` with the engine's PID.
+On Windows build the independent sampler with
+`x86_64-w64-mingw32-gcc -O2 tests/idle-windows.c -lpsapi -o monitor.exe`
+and run `monitor.exe 60` while tiny-avro is running. Both helpers take
+two process snapshots. Keep the editor focused and leave the machine alone
+during the interval. For an active sample, run another interval while typing.
+
+The keyboard stays resident to receive the first key without launching a
+process. It uses the IBus event loop on Linux and a blocking Windows message
+loop. Windows listens for focus changes only while a word is pending. There
+is no idle polling timer. Desktop notifications, focus changes and input can
+still wake it. A zero CPU sample does not imply zero memory or energy use.
+Linux private resident memory excludes shared pages. Windows private commit
+includes private allocations whether resident or paged out.
