@@ -1,4 +1,7 @@
 #include "core.h"
+// Keep G_DEFINE_TYPE on the GLib ABI available in Debian 12 and Ubuntu 22.04.
+#define GLIB_VERSION_MIN_REQUIRED GLIB_VERSION_2_70
+#define GLIB_VERSION_MAX_ALLOWED GLIB_VERSION_2_70
 #include <ibus.h>
 
 typedef struct {
@@ -136,20 +139,53 @@ static void tiny_engine_class_init(TinyEngineClass *c) {
   c->set_content_type = content;
 }
 static void tiny_engine_init(TinyEngine *t) {}
-int main(void) {
+static void selected(GObject *bus, GAsyncResult *result, gpointer data) {
+  GError *error = NULL;
+  if (!ibus_bus_set_global_engine_async_finish(IBUS_BUS(bus), result, &error)) {
+    g_printerr("Cannot select tiny-avro: %s\n", error->message);
+    g_error_free(error);
+    *(int *)data = 1;
+    ibus_quit();
+  }
+}
+
+// An AppImage has no installed IBus XML. Register it for this session only.
+static gboolean portable(IBusBus *bus, const char *icon, int *status) {
+  IBusComponent *component = ibus_component_new(
+      "org.freedesktop.IBus.TinyAvro", "tiny-avro Bengali keyboard", "0.1.1",
+      "GPL-3.0-only", "tiny-avro contributors",
+      "https://github.com/sudiptacmd/tiny-avro", "", "");
+  ibus_component_add_engine(component, ibus_engine_desc_new(
+      "tiny-avro", "tiny-avro", "Avro Phonetic and fixed Bangla layouts", "bn",
+      "GPL-3.0-only", "tiny-avro contributors", icon, "us"));
+  gboolean ok = ibus_bus_register_component(bus, component);
+  g_object_unref(component);
+  if (ok)
+    ibus_bus_set_global_engine_async(bus, "tiny-avro", 5000, NULL, selected, status);
+  return ok;
+}
+
+int main(int argc, char **argv) {
+  int status = 0;
   char *path = g_build_filename(g_get_user_config_dir(), "tiny-avro",
                                 "settings.ini", NULL);
   config(fopen(path, "r"));
   g_free(path);
   ibus_init();
   IBusBus *bus = ibus_bus_new();
-  if (!ibus_bus_is_connected(bus))
+  if (!ibus_bus_is_connected(bus)) {
+    g_printerr("Start IBus in your desktop session before opening tiny-avro.\n");
     return 1;
+  }
   g_signal_connect(bus, "disconnected", G_CALLBACK(ibus_quit), NULL);
   IBusFactory *f = ibus_factory_new(ibus_bus_get_connection(bus));
   ibus_factory_add_engine(f, "tiny-avro", tiny_engine_get_type());
-  if (!ibus_bus_request_name(bus, "org.freedesktop.IBus.TinyAvro", 0))
+  if (argc == 3 && !strcmp(argv[1], "--portable")) {
+    if (!portable(bus, argv[2], &status))
+      return 1;
+  } else if (!ibus_bus_request_name(bus, "org.freedesktop.IBus.TinyAvro", 0)) {
     return 1;
+  }
   ibus_main();
-  return 0;
+  return status;
 }

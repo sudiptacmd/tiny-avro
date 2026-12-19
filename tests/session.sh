@@ -9,10 +9,18 @@ if [ "${1:-}" = "--custom" ]; then
     printf '%s\n' 'hotkey=Ctrl+Alt+J' 'output=Bijoy' > "$XDG_CONFIG_HOME/tiny-avro/settings.ini"
 fi
 export IBUS_COMPONENT_PATH="$tmp/components"
-sed "s|/usr/libexec|$PWD/target|" tiny-avro.xml > "$tmp/components/tiny-avro.xml"
+if [ "${1:-}" != "--appimage" ]; then
+    sed "s|/usr/libexec|$PWD/target|" tiny-avro.xml > "$tmp/components/tiny-avro.xml"
+fi
 ibus-daemon -s -t none --address="$IBUS_ADDRESS" &
 pid=$!
 trap 'kill "$pid" || true; rm -rf "$tmp"' EXIT
 sleep 0.5
-ibus list-engine | grep tiny-avro
+if [ "${1:-}" = "--appimage" ]; then
+    target/tiny-avro-x86_64.AppImage --appimage-extract-and-run &
+    sleep 1
+    test "$(ibus engine)" = "tiny-avro"
+else
+    ibus list-engine | grep tiny-avro
+fi
 python3 tests/input.py "$@"

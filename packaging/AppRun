@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+# Keep the mount alive for as long as IBus has this engine registered.
+exec "$APPDIR/usr/libexec/tiny-avro" --portable "$APPDIR/tiny-avro.png"

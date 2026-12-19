@@ -29,3 +29,7 @@ setup: windows
 
 icons:
 	sh packaging/icons.sh
+
+.PHONY: appimage
+appimage: linux
+	sh packaging/appimage.sh

@@ -18,3 +18,7 @@ The Bengali অ outline in the app icon was extracted from Noto Sans Bengali
 Bold, copyright 2025 The Noto Project Authors. See
 [the SIL Open Font License](licenses/noto-bengali.txt). The app ships the
 icon as artwork and uses the system fonts for text.
+
+The x86-64 AppImage uses the [AppImage type 2 runtime](https://github.com/AppImage/type2-runtime/tree/fedfad5).
+Run the AppImage with `--appimage-help` for runtime dependency licenses.
+The AppImage uses the desktop's IBus and GLib libraries.

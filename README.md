@@ -3,20 +3,23 @@
 <p align="center">A lightweight, offline Bengali keyboard for Windows and Linux</p>
 <p align="center"><strong>ami banglay gan gai</strong> → <strong>আমি বাংলায় গান গাই</strong></p>
 
-## Download v0.1.0
+## Download v0.1.1
 
 | Platform | Installer | Alternative |
 | --- | --- | --- |
 | Windows 10 or 11 x64 | [Windows setup][setup] | [Portable ZIP][zip] |
-| Linux x86-64 with IBus | [Debian / Ubuntu package][deb] | [Linux tarball][tar] |
+| Linux x86-64 with IBus | [Debian / Ubuntu package][deb] | [AppImage][appimage] · [Linux tarball][tar] |
 
 [All releases](https://github.com/sudiptacmd/tiny-avro/releases) · [SHA-256 checksums][sums] · [GPLv3](LICENSE)
 
-[setup]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.0/tiny-avro-setup-x64.exe
-[zip]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.0/tiny-avro-windows-x64.zip
-[deb]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.0/tiny-avro_0.1.0_amd64.deb
-[tar]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.0/tiny-avro-linux-x64.tar.gz
-[sums]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.0/SHA256SUMS
+[setup]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/tiny-avro-setup-x64.exe
+[zip]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/tiny-avro-windows-x64.zip
+[deb]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/tiny-avro_0.1.1_amd64.deb
+[tar]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/tiny-avro-linux-x64.tar.gz
+[appimage]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/tiny-avro-x86_64.AppImage
+[sums]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/SHA256SUMS
+
+The Windows downloads are unchanged from v0.1.0. Linux users on Debian 12 should upgrade to v0.1.1 for compatibility with the system GLib.
 
 ## Watch it in action
 
@@ -63,9 +66,27 @@ Requires IBus and a Bengali font. For a source build install Rust with Cargo,
 a C compiler, make, pkg-config and IBus development headers. On Arch the
 headers ship with ibus. On Debian use libibus-1.0-dev.
 
-Choose one installation method. The binary packages require x86-64 and glibc 2.34 or later.
+The Linux builds require x86-64, IBus, glibc 2.34+ and GLib 2.70+.
+Choose either the portable AppImage or a system installation.
 
-- **Debian or Ubuntu** — run `sudo apt install ./tiny-avro_0.1.0_amd64.deb` in the download folder.
+### Portable AppImage
+
+With IBus running, download the [AppImage][appimage] and run these commands
+from the download directory.
+
+```sh
+chmod +x tiny-avro-x86_64.AppImage
+./tiny-avro-x86_64.AppImage
+```
+
+It registers and selects tiny-avro for the current IBus session. Leave the
+process running while typing. Relaunch it after signing in or restarting IBus.
+If FUSE is unavailable, use `./tiny-avro-x86_64.AppImage --appimage-extract-and-run`.
+Use a system installation for a permanent desktop launcher and input source.
+
+### System installation
+
+- **Debian or Ubuntu** — run `sudo apt install ./tiny-avro_0.1.1_amd64.deb` in the download folder.
 - **Other distributions** — extract the tarball, open the extracted directory and run `sudo make install`.
 - **From source** — run `make linux` followed by `sudo make install`.
 
@@ -118,16 +139,20 @@ layout names above. Output accepts Unicode or Bijoy.
 ## Building release packages
 
 Use the Linux and MinGW prerequisites above, including MinGW windres.
-Install NSIS, Python 3, GNU tar, binutils and desktop-file-utils, then run
+Install NSIS, Python 3, GNU tar, binutils, curl, desktop-file-utils and squashfs-tools, then run
 `make linux setup` and `sh package.sh`. Find the packages and checksums in
 `target/`. To regenerate the icons from the SVGs, run `make icons` with
 librsvg and ImageMagick installed.
+
+For just the AppImage, run `make appimage`. The packaging script verifies the
+runtime checksum before combining it with the Linux engine. To build offline,
+place the matching type 2 runtime at `target/runtime-x86_64` first.
 
 ## Tests
 
 Run `make test` for engine tests. After `make linux`, run
 `dbus-run-session -- sh tests/session.sh` with Python 3, PyGObject and IBus
-introspection installed. This exercises a temporary IBus daemon and input
+introspection installed. After `make appimage`, use `dbus-run-session -- sh tests/session.sh --appimage` to check portable registration and input. This exercises a temporary IBus daemon and input
 context without changing the desktop keyboard.
 
 See [credits](NOTICE.md) and [GPLv3](LICENSE).
