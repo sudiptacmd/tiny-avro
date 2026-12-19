@@ -21,16 +21,22 @@
 
 The Windows downloads are unchanged from v0.1.0. Linux users on Debian 12 should upgrade to v0.1.1 for compatibility with the system GLib.
 
-## Watch it in action
+## Install and type
 
-| Windows 11 · Notepad | Linux · GNOME Text Editor |
+| Windows 11 · Setup | Debian 12 · APT |
 | --- | --- |
-| [![Typing in Windows 11](assets/windows.gif)](recordings/tiny-avro-windows11.mp4) | [![Typing through IBus](assets/linux.gif)](recordings/tiny-avro-linux-bijoy.mp4) |
-| [Watch Windows MP4](https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-windows11.mp4) | [Watch Linux MP4](https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-linux-bijoy.mp4) |
+| [![Install tiny-avro on Windows 11 and type in Notepad](assets/windows.gif)][windows-demo] | [![Install tiny-avro on Debian 12 and type in Mousepad](assets/linux.gif)][linux-demo] |
+| [Watch Windows setup (MP4)][windows-demo] | [Watch Debian setup (MP4)][linux-demo] |
 
-Both demos use the custom shortcut **Ctrl+Alt+J** to switch between English and Bijoy 2000.
-The shipping default is **Ctrl+Alt+B** with Unicode output. The recordings predate
-the new tray artwork. [See Probhat and the Linux panel](recordings/tiny-avro-linux.mp4).
+**[Watch the portable AppImage demo (MP4)][portable-demo]** to run tiny-avro without installing a package.
+
+These recordings show the public downloads in Windows 11 Enterprise LTSC and Debian 12 Xfce VMs.
+Look for the green **অ** icon, then use **Ctrl+Alt+B** to switch between Bengali and English.
+The Windows installer in both releases reports v0.1.0. The Linux recordings use v0.1.1.
+
+[windows-demo]: https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-windows11.mp4
+[linux-demo]: https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-linux-install.mp4
+[portable-demo]: https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-appimage.mp4
 
 ## Start typing
 
@@ -94,6 +100,9 @@ Log out and back in, then add **Bengali →
 tiny-avro** in GNOME Keyboard settings or the Input Method tab in ibus-setup.
 On other desktops enable IBus as the session input method first.
 
+On Xfce with IBus running, you can also run `ibus restart` after installation,
+wait for the panel icon to return, then run `ibus engine tiny-avro`.
+
 The tiny-avro launcher asks IBus to select the engine. On GNOME you can
 also select it from the input-source menu.
 
@@ -136,6 +145,12 @@ output=Bijoy
 Use a letter or digit plus Ctrl or Alt, optionally with Shift. Use the exact
 layout names above. Output accepts Unicode or Bijoy.
 
+Watch **Ctrl+Alt+J** switch between Bijoy 2000 and English on
+[Windows 11](https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-windows11-bijoy.mp4)
+or [Linux AppImage](https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-appimage-bijoy.mp4).
+Both clips use a regular font so you can see the legacy codes. Typing `ami`
+three times with two switches produces `Avwg ami Avwg`.
+
 ## Building release packages
 
 Use the Linux and MinGW prerequisites above, including MinGW windres.
@@ -159,10 +174,18 @@ See [credits](NOTICE.md) and [GPLv3](LICENSE).
 
 ## Testing responsiveness and resource use
 
-In one 60-second quiet sample on each platform, the keyboard process used
-zero measured CPU time. It remained in memory to receive input immediately.
-[Read the measurements and test conditions](recordings/measurements.txt).
-The measurements cover the builds used in the demos, before the icon update.
+The keyboard stays ready for the next key. In 60-second quiet samples on
+Debian 12, the installed package used **1.03 MiB of private memory** with
+zero measured CPU time. The AppImage used **9.91 MiB** including its FUSE
+helper, which took 0.079 ms of CPU time. Choose the Debian package to
+minimize resident memory.
+
+On Windows 11, the installed app used **2.39 MiB of private commit** and
+zero measured CPU cycles during a quiet minute in English mode.
+
+[Read the process measurements and test conditions](recordings/measurements.txt).
+The first set of results predates the icon update. The second covers the
+published downloads used for the installation demos.
 
 Run `dbus-run-session -- sh tests/session.sh --custom` to launch a temporary
 IBus engine with Ctrl+Alt+J and Bijoy enabled. The test checks the previous

@@ -48,3 +48,46 @@ The first-login setup sequence itself was not repeated.
 Executable SHA-256
 fdb9ea601d027db9736b9ac54ca48ecdd8ccb8a36151480d2eb91381ebb431a5  target/tiny-avro
 630ef1cecc88a6f428364e4b47040ee981aa1ea1b4adbd2e968898e266afe132  target/tiny-avro.exe
+
+Published release v0.1.1 | x64 | installation demos
+====================================================
+Debian 12 Xfce, IBus, Mousepad, QEMU/KVM
+The .deb and AppImage were run separately on the same guest restored
+between runs. Both used the public GitHub downloads. The desktop, editor
+and IBus daemon are excluded. The portable runtime is counted separately.
+
+AppImage, Unicode after typing and toggling
+Engine
+RSS 6920 KiB, PSS 1377 KiB, private 1144 KiB
+RSS 6920 KiB, PSS 1381 KiB, private 1144 KiB
+60.01 seconds, 0.000000 ms CPU, 0.000000% of one core, 0 scheduled runs, 0 bytes disk read, 0 bytes disk written
+FUSE runtime (same sampler with the executable-name check omitted)
+RSS 9008 KiB, PSS 9004 KiB, private 9004 KiB
+RSS 9008 KiB, PSS 9004 KiB, private 9004 KiB
+60.00 seconds, 0.078581 ms CPU, 0.000131% of one core, 1 scheduled runs, 0 bytes disk read, 0 bytes disk written
+
+Installed .deb, Unicode immediately after typing and querying the engine
+RSS 6756 KiB, PSS 1330 KiB, private 1100 KiB
+RSS 6760 KiB, PSS 1331 KiB, private 1104 KiB
+60.00 seconds, 3.599592 ms CPU, 0.005999% of one core, 25 scheduled runs, 0 bytes disk read, 0 bytes disk written
+
+Installed .deb, quiet sample after Ctrl+Alt+J and Bijoy 2000 test
+RSS 6808 KiB, PSS 1285 KiB, private 1052 KiB
+RSS 6808 KiB, PSS 1285 KiB, private 1052 KiB
+60.00 seconds, 0.000000 ms CPU, 0.000000% of one core, 0 scheduled runs, 0 bytes disk read, 0 bytes disk written
+
+Windows 11 Enterprise LTSC Evaluation 24H2, build 26100.1742, QEMU/KVM
+Fresh per-user install from the public setup (same file in both releases).
+The installed executable matched tiny-avro.exe from the Windows ZIP.
+The sampler ran in the foreground after switching to English.
+tiny-avro PID 7752, sampling for 60 seconds
+Working set 17092 KiB, private commit 2452 KiB
+Working set 16912 KiB, private commit 2452 KiB
+60015 ms elapsed, 0.0000 ms CPU, 0.000000% of one core, 0 cycles
+Process I/O: 0 bytes read, 0 bytes written
+
+Published files (SHA-256)
+173607635aa66f62f04edd8461f54454428e3a6551c2fe92cc1f4d4f79e020e7  tiny-avro-setup-x64.exe
+185bb9d168a6c00a266aac8a2defaa07b6df5096a82fbe700816bb1752d61de1  tiny-avro-x86_64.AppImage
+2f5e2f49567d3b832e421f7ae06af8f303f830391ca6dc067d6392c7839b617f  tiny-avro_0.1.1_amd64.deb
+3d2e93d34fc861c4065e0350214f456c0e049891bd065754c953063f7840d781  tiny-avro.exe
