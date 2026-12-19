@@ -3,7 +3,7 @@
 <p align="center">A lightweight, offline Bengali keyboard for Windows and Linux</p>
 <p align="center"><strong>ami banglay gan gai</strong> → <strong>আমি বাংলায় গান গাই</strong></p>
 
-## Download v0.1.1
+## Download v0.1.2
 
 | Platform | Installer | Alternative |
 | --- | --- | --- |
@@ -12,14 +12,14 @@
 
 [All releases](https://github.com/sudiptacmd/tiny-avro/releases) · [SHA-256 checksums][sums] · [GPLv3](LICENSE)
 
-[setup]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/tiny-avro-setup-x64.exe
-[zip]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/tiny-avro-windows-x64.zip
-[deb]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/tiny-avro_0.1.1_amd64.deb
-[tar]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/tiny-avro-linux-x64.tar.gz
-[appimage]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/tiny-avro-x86_64.AppImage
-[sums]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.1/SHA256SUMS
+[setup]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.2/tiny-avro-setup-x64.exe
+[zip]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.2/tiny-avro-windows-x64.zip
+[deb]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.2/tiny-avro_0.1.1_amd64.deb
+[tar]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.2/tiny-avro-linux-x64.tar.gz
+[appimage]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.2/tiny-avro-x86_64.AppImage
+[sums]: https://github.com/sudiptacmd/tiny-avro/releases/download/v0.1.2/SHA256SUMS
 
-The Windows downloads are unchanged from v0.1.0. Linux users on Debian 12 should upgrade to v0.1.1 for compatibility with the system GLib.
+**v0.1.2 updates the [Linux AppImage][appimage] only.** It used 88.6% less private memory in our [idle tests](#testing-responsiveness-and-resource-use). The Debian package and Linux tarball remain at v0.1.1, and the Windows downloads remain at v0.1.0.
 
 ## Install and type
 
@@ -32,7 +32,7 @@ The Windows downloads are unchanged from v0.1.0. Linux users on Debian 12 should
 
 These recordings show the public downloads in Windows 11 Enterprise LTSC and Debian 12 Xfce VMs.
 Look for the green **অ** icon, then use **Ctrl+Alt+B** to switch between Bengali and English.
-The Windows installer in both releases reports v0.1.0. The Linux recordings use v0.1.1.
+The recordings show Windows v0.1.0 and Linux v0.1.1. The AppImage launch steps are unchanged in v0.1.2.
 
 [windows-demo]: https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-windows11.mp4
 [linux-demo]: https://raw.githubusercontent.com/sudiptacmd/tiny-avro/main/recordings/tiny-avro-linux-install.mp4
@@ -87,7 +87,7 @@ chmod +x tiny-avro-x86_64.AppImage
 
 It registers and selects tiny-avro for the current IBus session. Leave the
 process running while typing. Relaunch it after signing in or restarting IBus.
-The optimized source build caches the engine and icon in
+The v0.1.2 AppImage caches the engine and icon in
 `$XDG_CACHE_HOME/tiny-avro/appimage` (normally `~/.cache/tiny-avro/appimage`).
 It releases the FUSE mount after startup and keeps only the keyboard running.
 The cache takes about 400 KiB on disk. You can delete it after quitting.
@@ -181,23 +181,27 @@ See [credits](NOTICE.md) and [GPLv3](LICENSE).
 
 ## Testing responsiveness and resource use
 
-The keyboard stays ready for the next key. In the same Debian 12 VM,
-the optimized AppImage built from source used **1,152 KiB** of private
-memory and the v0.1.1 Debian package used **1,304 KiB** after the same
-typing sequence. Both recorded zero CPU time and zero scheduled runs
-over a quiet minute. Both accepted the first word immediately after
-switching languages with no delay added between keys.
+The v0.1.2 AppImage releases its FUSE helper at startup. Private memory
+fell from 10,148 KiB to **1,152 KiB**, an **88.6% reduction**.
 
-The v0.1.1 AppImage used 9.91 MiB including its FUSE helper in an earlier
-test. Memory varies between sessions. The optimized build releases the
-helper at startup.
+| Linux build | Private memory | CPU time over 60 idle seconds | Scheduled runs | Disk I/O |
+| --- | ---: | ---: | ---: | ---: |
+| AppImage v0.1.2 | **1,152 KiB** | 0 ms | 0 | 0 bytes |
+| Debian package v0.1.1 | 1,304 KiB | 0 ms | 0 | 0 bytes |
+| AppImage v0.1.1 including FUSE helper | 10,148 KiB | 0.079 ms | 1 | 0 bytes |
+
+We tested the new AppImage and Debian package separately in the same Debian 12
+Xfce VM. Each completed 20 language switches in Mousepad with no added delay
+between the shortcut and the first key. After a quiet minute, both accepted
+the next switch and word without dropping a character. The older AppImage
+result comes from an earlier run. Memory varies by session. The AppImage
+figures cover normal FUSE launches only.
 
 On Windows 11, the installed app used **2.39 MiB of private commit** and
 zero measured CPU cycles during a quiet minute in English mode.
 
 [Read the process measurements and test conditions](recordings/measurements.txt).
-The first set of results predates the icon update. The second covers the
-published downloads used for the installation demos.
+The final section compares the v0.1.2 AppImage with the Debian package.
 
 Run `dbus-run-session -- sh tests/session.sh --custom` to launch a temporary
 IBus engine with Ctrl+Alt+J and Bijoy enabled. The test checks the previous

@@ -92,7 +92,7 @@ Published files (SHA-256)
 2f5e2f49567d3b832e421f7ae06af8f303f830391ca6dc067d6392c7839b617f  tiny-avro_0.1.1_amd64.deb
 3d2e93d34fc861c4065e0350214f456c0e049891bd065754c953063f7840d781  tiny-avro.exe
 
-Optimized AppImage | Debian 12 Xfce | IBus | Mousepad | x86-64 QEMU/KVM
+Optimized AppImage v0.1.2 | Debian 12 Xfce | IBus | Mousepad | x86-64 QEMU/KVM
 =======================================================================
 Normal FUSE launch. No helper process or AppImage mount remained once
 the keyboard was running. The private cache on disk holds the engine
